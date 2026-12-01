@@ -330,6 +330,223 @@ paths:
                   </response>
                 </epp>
 
+  /epp/poll/messages/registrant-deceased:
+    get:
+      tags:
+        - Poll messages
+      summary: Registrant found deceased, force delete will start later
+      operationId: pollMessageRegistrantDeceased
+      responses:
+        '200':
+          description: Poll message example
+          content:
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/EppPollMessageResponse'
+              example: |
+                <?xml version="1.0" encoding="UTF-8"?>
+                <epp xmlns="https://epp.tld.ee/schema/epp-ee-1.0.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="lib/schemas/epp-ee-1.0.xsd">
+                  <response>
+                    <result code="1301">
+                      <msg>Command completed successfully; ack to dequeue</msg>
+                    </result>
+                    <msgQ count="2" id="610041">
+                      <qDate>2026-05-02T04:12:18Z</qDate>
+                      <msg>According to the Estonian Population Register, the registrant (ident 38001010001 of domain shop.ee) died on 15.03.2026. Force delete will start on 16.09.2026 unless the registrant is changed.</msg>
+                    </msgQ>
+                    <trID>
+                      <clTRID>reg1-1746159138</clTRID>
+                      <svTRID>ccReg-6100418831</svTRID>
+                    </trID>
+                  </response>
+                </epp>
+
+  /epp/poll/messages/force-delete-set-deceased-registrant:
+    get:
+      tags:
+        - Poll messages
+      summary: ForceDelete set because the registrant has died
+      operationId: pollMessageForceDeleteSetDeceasedRegistrant
+      responses:
+        '200':
+          description: Poll message example
+          content:
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/EppPollMessageResponse'
+              example: |
+                <?xml version="1.0" encoding="UTF-8"?>
+                <epp xmlns="https://epp.tld.ee/schema/epp-ee-1.0.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="lib/schemas/epp-ee-1.0.xsd">
+                  <response>
+                    <result code="1301">
+                      <msg>Command completed successfully; ack to dequeue</msg>
+                    </result>
+                    <msgQ count="3" id="610042">
+                      <qDate>2026-09-16T04:08:41Z</qDate>
+                      <msg>Force delete set on domain shop.ee: according to the Estonian Population Register, the registrant (ident 38001010001) died on 15.03.2026. Force Delete Start Date: 16.09.2026. Outzone date: 01.10.2026. Purge date: 31.10.2026.</msg>
+                    </msgQ>
+                    <trID>
+                      <clTRID>reg1-1757995721</clTRID>
+                      <svTRID>ccReg-6100421194</svTRID>
+                    </trID>
+                  </response>
+                </epp>
+
+  /epp/poll/messages/force-delete-death-stopped-earlier-restored:
+    get:
+      tags:
+        - Poll messages
+      summary: Death force delete stopped and the earlier force delete restored
+      operationId: pollMessageForceDeleteDeathStoppedEarlierRestored
+      responses:
+        '200':
+          description: Poll message example
+          content:
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/EppPollMessageResponse'
+              example: |
+                <?xml version="1.0" encoding="UTF-8"?>
+                <epp xmlns="https://epp.tld.ee/schema/epp-ee-1.0.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="lib/schemas/epp-ee-1.0.xsd">
+                  <response>
+                    <result code="1301">
+                      <msg>Command completed successfully; ack to dequeue</msg>
+                    </result>
+                    <msgQ count="1" id="610043">
+                      <qDate>2026-09-17T06:22:05Z</qDate>
+                      <msg>Force delete due to the death of the registrant was stopped on domain shop.ee. The earlier force delete is restored: invalid email address. Force Delete Start Date: 16.09.2026. Outzone date: 01.10.2026. Purge date: 31.10.2026.</msg>
+                    </msgQ>
+                    <trID>
+                      <clTRID>reg1-1758082925</clTRID>
+                      <svTRID>ccReg-6100435520</svTRID>
+                    </trID>
+                  </response>
+                </epp>
+
+  /epp/poll/messages/deceased-tech-contact-removed:
+    get:
+      tags:
+        - Poll messages
+      summary: Deceased tech contact removed from a domain
+      operationId: pollMessageDeceasedTechContactRemoved
+      responses:
+        '200':
+          description: Poll message example
+          content:
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/EppPollMessageResponse'
+              example: |
+                <?xml version="1.0" encoding="UTF-8"?>
+                <epp xmlns="https://epp.tld.ee/schema/epp-ee-1.0.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="lib/schemas/epp-ee-1.0.xsd">
+                  <response>
+                    <result code="1301">
+                      <msg>Command completed successfully; ack to dequeue</msg>
+                    </result>
+                    <msgQ count="1" id="610044">
+                      <qDate>2026-05-02T04:12:44Z</qDate>
+                      <msg>Tech contact jane-001 was removed from domain shop.ee: according to the Estonian Population Register, the person has died.</msg>
+                    </msgQ>
+                    <trID>
+                      <clTRID>reg1-1746159164</clTRID>
+                      <svTRID>ccReg-6100447732</svTRID>
+                    </trID>
+                  </response>
+                </epp>
+
+  /epp/poll/messages/deceased-admin-contact-removed:
+    get:
+      tags:
+        - Poll messages
+      summary: Deceased admin contact removed from a domain
+      operationId: pollMessageDeceasedAdminContactRemoved
+      responses:
+        '200':
+          description: Poll message example
+          content:
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/EppPollMessageResponse'
+              example: |
+                <?xml version="1.0" encoding="UTF-8"?>
+                <epp xmlns="https://epp.tld.ee/schema/epp-ee-1.0.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="lib/schemas/epp-ee-1.0.xsd">
+                  <response>
+                    <result code="1301">
+                      <msg>Command completed successfully; ack to dequeue</msg>
+                    </result>
+                    <msgQ count="1" id="610045">
+                      <qDate>2026-05-02T04:13:02Z</qDate>
+                      <msg>Admin contact jane-001 was removed from domain shop.ee: according to the Estonian Population Register, the person has died.</msg>
+                    </msgQ>
+                    <trID>
+                      <clTRID>reg1-1746159182</clTRID>
+                      <svTRID>ccReg-6100452208</svTRID>
+                    </trID>
+                  </response>
+                </epp>
+
+  /epp/poll/messages/force-delete-set-deceased-admin-contact:
+    get:
+      tags:
+        - Poll messages
+      summary: ForceDelete set because a required admin contact has died
+      operationId: pollMessageForceDeleteSetDeceasedAdminContact
+      responses:
+        '200':
+          description: Poll message example
+          content:
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/EppPollMessageResponse'
+              example: |
+                <?xml version="1.0" encoding="UTF-8"?>
+                <epp xmlns="https://epp.tld.ee/schema/epp-ee-1.0.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="lib/schemas/epp-ee-1.0.xsd">
+                  <response>
+                    <result code="1301">
+                      <msg>Command completed successfully; ack to dequeue</msg>
+                    </result>
+                    <msgQ count="1" id="610046">
+                      <qDate>2026-09-16T04:09:11Z</qDate>
+                      <msg>Force delete set on domain library.ee: according to the Estonian Population Register, the admin contact (ident 48001010002) has died. Force Delete Start Date: 16.09.2026. Outzone date: 01.10.2026. Purge date: 31.10.2026.</msg>
+                    </msgQ>
+                    <trID>
+                      <clTRID>reg1-1757995751</clTRID>
+                      <svTRID>ccReg-6100464419</svTRID>
+                    </trID>
+                  </response>
+                </epp>
+
+  /epp/poll/messages/force-delete-canceled-admin-contact-added:
+    get:
+      tags:
+        - Poll messages
+      summary: ForceDelete canceled because a new admin contact was added
+      operationId: pollMessageForceDeleteCanceledAdminContactAdded
+      responses:
+        '200':
+          description: Poll message example
+          content:
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/EppPollMessageResponse'
+              example: |
+                <?xml version="1.0" encoding="UTF-8"?>
+                <epp xmlns="https://epp.tld.ee/schema/epp-ee-1.0.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="lib/schemas/epp-ee-1.0.xsd">
+                  <response>
+                    <result code="1301">
+                      <msg>Command completed successfully; ack to dequeue</msg>
+                    </result>
+                    <msgQ count="1" id="610047">
+                      <qDate>2026-09-18T09:41:27Z</qDate>
+                      <msg>Force delete is cancelled on domain library.ee because a new admin contact has been added.</msg>
+                    </msgQ>
+                    <trID>
+                      <clTRID>reg1-1758181287</clTRID>
+                      <svTRID>ccReg-6100479083</svTRID>
+                    </trID>
+                  </response>
+                </epp>
+
   /epp/poll/messages/domain-deleted:
     get:
       tags:
